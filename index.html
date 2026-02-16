@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysia Treasures - マレーシア特産品オンラインショップ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        
+        .serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+        
+        .product-card {
+            transition: all 0.5s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .product-img {
+            transition: transform 0.7s ease;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100">
+    <!-- Decorative Background -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-orange-200/30 to-amber-300/30 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-tr from-green-200/20 to-emerald-300/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-20 bg-white/70 backdrop-blur-md shadow-sm sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg transform rotate-6">
+                        <span class="text-white font-bold text-2xl -rotate-6">M</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-orange-700 to-amber-700 bg-clip-text text-transparent serif">
+                            Malaysia Treasures
+                        </h1>
+                        <p class="text-xs text-amber-700/70 serif" style="letter-spacing: 0.1em;">
+                            本物のマレーシアをあなたに
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#products" class="text-amber-900 hover:text-orange-600 transition-colors font-medium">商品一覧</a>
+                    <a href="#about" class="text-amber-900 hover:text-orange-600 transition-colors font-medium">マレーシアについて</a>
+                    <a href="#contact" class="text-amber-900 hover:text-orange-600 transition-colors font-medium">お問い合わせ</a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-amber-900 hover:text-orange-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <button class="text-amber-900 hover:text-orange-600 transition-colors relative" id="cart-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold hidden" id="cart-count">0</span>
+                    </button>
+                    <button class="md:hidden text-amber-900" id="mobile-menu-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="md:hidden py-4 border-t border-amber-200/50 hidden" id="mobile-menu">
+                <nav class="flex flex-col space-y-3">
+                    <a href="#products" class="text-amber-900 hover:text-orange-600 transition-colors">商品一覧</a>
+                    <a href="#about" class="text-amber-900 hover:text-orange-600 transition-colors">マレーシアについて</a>
+                    <a href="#contact" class="text-amber-900 hover:text-orange-600 transition-colors">お問い合わせ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 animate-fade-in-up">
+                <div class="inline-block">
+                    <span class="bg-gradient-to-r from-orange-500 to-amber-600 text-white px-4 py-1.5 rounded-full text-sm font-medium shadow-lg">
+                        🌴 マレーシアから直輸入
+                    </span>
+                </div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-amber-950 serif">
+                    熱帯の恵み、<br/>
+                    <span class="bg-gradient-to-r from-orange-600 to-amber-700 bg-clip-text text-transparent">
+                        自然の美味しさ
+                    </span>
+                </h2>
+                <p class="text-lg text-amber-800/80 leading-relaxed">
+                    マレーシアの豊かな自然と伝統が育んだ、選りすぐりの食品・飲料をお届けします。
+                    オーガニック、フェアトレード、そして本物の味わいにこだわった逸品ばかりです。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="bg-gradient-to-r from-orange-500 to-amber-600 text-white px-8 py-3.5 rounded-full font-semibold shadow-lg btn-primary inline-flex items-center">
+                        商品を見る
+                        <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <a href="#about" class="bg-white/80 backdrop-blur text-amber-900 px-8 py-3.5 rounded-full font-semibold border-2 border-amber-200 hover:bg-white hover:border-amber-300 transition-all duration-300 inline-block">
+                        マレーシアストーリー
+                    </a>
+                </div>
+            </div>
+            <div class="relative animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <img 
+                        src="https://images.unsplash.com/photo-1596040033229-a0b7e0c931a6?w=600&h=700&fit=crop" 
+                        alt="Malaysian spices"
+                        class="w-full h-auto"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-amber-900/50 to-transparent"></div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl p-6 shadow-xl transform -rotate-3">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 fill-amber-500 text-amber-500" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <svg class="w-5 h-5 fill-amber-500 text-amber-500" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <svg class="w-5 h-5 fill-amber-500 text-amber-500" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <svg class="w-5 h-5 fill-amber-500 text-amber-500" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <svg class="w-5 h-5 fill-amber-500 text-amber-500" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <p class="text-sm text-amber-900 font-semibold mt-2">1,200+ 満足のお客様</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section id="products" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-wrap gap-3 justify-center">
+            <button class="category-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-lg scale-105" data-category="all">
+                すべて
+            </button>
+            <button class="category-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 bg-white/70 text-amber-900 hover:bg-white hover:shadow-md" data-category="food">
+                食品
+            </button>
+            <button class="category-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 bg-white/70 text-amber-900 hover:bg-white hover:shadow-md" data-category="beverage">
+                飲料
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+            <!-- Products will be inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="relative z-10 bg-white/60 backdrop-blur py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center space-y-4 p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 transform hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-600 rounded-2xl mx-auto flex items-center justify-center shadow-lg">
+                        <span class="text-3xl">🌿</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-amber-950 serif">
+                        100% オーガニック
+                    </h3>
+                    <p class="text-amber-800/70">
+                        化学肥料不使用、自然の力で育てられた安心・安全な食材
+                    </p>
+                </div>
+                <div class="text-center space-y-4 p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 transform hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-600 rounded-2xl mx-auto flex items-center justify-center shadow-lg">
+                        <span class="text-3xl">✈️</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-amber-950 serif">
+                        直輸入の新鮮さ
+                    </h3>
+                    <p class="text-amber-800/70">
+                        生産者から直接仕入れ、最高の鮮度でお届けします
+                    </p>
+                </div>
+                <div class="text-center space-y-4 p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 transform hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-600 rounded-2xl mx-auto flex items-center justify-center shadow-lg">
+                        <span class="text-3xl">🤝</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-amber-950 serif">
+                        フェアトレード
+                    </h3>
+                    <p class="text-amber-800/70">
+                        生産者への適正な対価、持続可能な社会を目指して
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="relative z-10 bg-gradient-to-br from-amber-900 to-orange-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <h4 class="text-xl font-bold serif">
+                        Malaysia Treasures
+                    </h4>
+                    <p class="text-amber-200/80 text-sm">
+                        マレーシアの本物の味わいをあなたの食卓に
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-3">商品カテゴリー</h5>
+                    <ul class="space-y-2 text-sm text-amber-200/80">
+                        <li><a href="#products" class="hover:text-white transition-colors">食品</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">飲料</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">ギフトセット</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-3">サポート</h5>
+                    <ul class="space-y-2 text-sm text-amber-200/80">
+                        <li><a href="#contact" class="hover:text-white transition-colors">お問い合わせ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">配送について</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">返品・交換</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-3">会社情報</h5>
+                    <ul class="space-y-2 text-sm text-amber-200/80">
+                        <li><a href="#about" class="hover:text-white transition-colors">私たちについて</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">プライバシーポリシー</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">利用規約</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-amber-700/50 text-center text-sm text-amber-200/60">
+                <p>© 2026 Malaysia Treasures. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: 'プレミアム ホワイトコーヒー',
+                category: 'beverage',
+                price: '¥1,680',
+                image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=400&fit=crop',
+                description: 'イポー伝統の製法で作られた香り高いホワイトコーヒー',
+                rating: 4.8,
+                origin: 'Ipoh, Perak'
+            },
+            {
+                id: 2,
+                name: 'オーガニック ココナッツオイル',
+                category: 'food',
+                price: '¥2,480',
+                image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=400&fit=crop',
+                description: '100%天然、コールドプレスで抽出した高品質ココナッツオイル',
+                rating: 4.9,
+                origin: 'Sabah'
+            },
+            {
+                id: 3,
+                name: 'バクテー スパイスミックス',
+                category: 'food',
+                price: '¥890',
+                image: 'https://images.unsplash.com/photo-1596040033229-a0b7e0c931a6?w=400&h=400&fit=crop',
+                description: '本場のバクテーが手軽に作れる厳選スパイスセット',
+                rating: 4.7,
+                origin: 'Klang, Selangor'
+            },
+            {
+                id: 4,
+                name: 'キャメロン高地 紅茶',
+                category: 'beverage',
+                price: '¥1,380',
+                image: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400&h=400&fit=crop',
+                description: '標高1,500mで育った芳醇な香りの高地紅茶',
+                rating: 4.6,
+                origin: 'Cameron Highlands'
+            },
+            {
+                id: 5,
+                name: 'パイナップルタルト',
+                category: 'food',
+                price: '¥1,980',
+                image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=400&h=400&fit=crop',
+                description: '祝祭の定番、手作りの伝統的なパイナップルタルト',
+                rating: 4.8,
+                origin: 'Malacca'
+            },
+            {
+                id: 6,
+                name: 'ドリアンチップス',
+                category: 'food',
+                price: '¥1,280',
+                image: 'https://images.unsplash.com/photo-1587334206515-daae2ac5c360?w=400&h=400&fit=crop',
+                description: 'フルーツの王様をサクサクのチップスに',
+                rating: 4.5,
+                origin: 'Penang'
+            }
+        ];
+
+        let cartCount = 0;
+        let favorites = [];
+        let currentCategory = 'all';
+
+        // Render products
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('products-grid');
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            
+            grid.innerHTML = filtered.map((product, index) => `
+                <div class="bg-white/80 backdrop-blur rounded-3xl overflow-hidden shadow-lg product-card" style="animation-delay: ${index * 0.1}s;">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover product-img"/>
+                        <button onclick="toggleFavorite(${product.id})" class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2.5 rounded-full shadow-lg hover:bg-white transition-all duration-300 transform hover:scale-110 favorite-btn" data-id="${product.id}">
+                            <svg class="w-5 h-5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <span class="text-white font-semibold text-sm">${product.rating}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold text-amber-950 serif">${product.name}</h3>
+                            <span class="text-xl font-bold text-orange-600">${product.price}</span>
+                        </div>
+                        <p class="text-sm text-amber-800/70 leading-relaxed">${product.description}</p>
+                        <div class="flex items-center text-xs text-amber-700/60">
+                            <span class="font-medium">産地: ${product.origin}</span>
+                        </div>
+                        <button onclick="addToCart()" class="w-full bg-gradient-to-r from-orange-500 to-amber-600 text-white py-3 rounded-full font-semibold shadow-md btn-primary">
+                            カートに追加
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle favorite
+        function toggleFavorite(id) {
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+            
+            const btn = document.querySelector(`[data-id="${id}"]`);
+            const svg = btn.querySelector('svg');
+            if (favorites.includes(id)) {
+                svg.classList.remove('text-amber-700');
+                svg.classList.add('fill-red-500', 'text-red-500');
+            } else {
+                svg.classList.add('text-amber-700');
+                svg.classList.remove('fill-red-500', 'text-red-500');
+            }
+        }
+
+        // Add to cart
+        function addToCart() {
+            cartCount++;
+            const countElement = document.getElementById('cart-count');
+            countElement.textContent = cartCount;
+            countElement.classList.remove('hidden');
+        }
+
+        // Category filter
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.className = 'category-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 bg-white/70 text-amber-900 hover:bg-white hover:shadow-md';
+                });
+                this.className = 'category-btn px-6 py-2.5 rounded-full font-medium transition-all duration-300 bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-lg scale-105';
+                
+                currentCategory = this.dataset.category;
+                renderProducts(currentCategory);
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Initial render
+        renderProducts();
+    </script>
+</body>
+</html>
